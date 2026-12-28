@@ -1,4 +1,4 @@
-# Publishes the site to GitHub Pages at https://covalhalla.github.io/personal-site/
+# Publishes the site to GitHub Pages at https://jubilant-slips.github.io/personal-site/
 # Every merge to main goes live. A pull request only packages the site, as a check.
 # The site has no build step, so the published files are the committed files as they are.
 name: Publish to GitHub Pages

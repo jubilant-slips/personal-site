@@ -1,4 +1,5 @@
-// Unit tests for the visit counter's rule in engine/addons/visits.js: who is counted.
+// Unit tests for the visit counter's rule in engine/addons/visits.js: who is counted,
+// as docs/decisions/0007-visit-counts.md asks, at the address in docs/decisions/0011-published-address.md.
 // The add-on runs without a page here, so it only defines the rule. Run with `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -14,7 +15,7 @@ ctx.window = ctx;
 vm.runInContext(readFileSync(path.join(root, file), 'utf8'), ctx, { filename: file });
 const { decide } = ctx.Visits;
 
-const visitor = { origin: 'https://covalhalla.github.io', webdriver: false, doNotTrack: null, globalPrivacyControl: undefined };
+const visitor = { origin: 'https://jubilant-slips.github.io', webdriver: false, doNotTrack: null, globalPrivacyControl: undefined };
 
 test('a visitor on the published site is counted', () => {
   assert.equal(decide(visitor), '');
@@ -23,7 +24,7 @@ test('a visitor on the published site is counted', () => {
 });
 
 test('a page opened from a file, on this computer or on another address is not counted', () => {
-  for (const origin of ['null', 'file://', 'http://localhost:8000', 'http://covalhalla.github.io', 'https://someone-else.github.io', 'https://covalhalla.github.io.example.com']) {
+  for (const origin of ['null', 'file://', 'http://localhost:8000', 'http://jubilant-slips.github.io', 'https://someone-else.github.io', 'https://jubilant-slips.github.io.example.com']) {
     assert.equal(decide({ ...visitor, origin }), 'not the published site', origin);
   }
 });
