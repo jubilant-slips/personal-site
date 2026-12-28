@@ -40,7 +40,7 @@ const focused = page => page.evaluate(() => document.activeElement.dataset.entry
 const noOverflow = page => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
 const roomPixels = page => page.$eval('.journal-scene', c => c.toDataURL());
 const boxes = (page, selectors) => page.evaluate(list => list.map(s => { const r = document.querySelector(s).getBoundingClientRect(); return { left: r.left, top: r.top, bottom: r.bottom, right: r.right, height: r.height }; }), selectors);
-const reached = (page, id) => page.waitForFunction(title => document.querySelector('.journal-read h2')?.textContent === title, id, { timeout: 3000 });
+const reached = (page, title) => page.waitForFunction(t => document.querySelector('.journal-read h2')?.textContent === t, title, { timeout: 3000 });
 
 export default async function journal(browser) {
   console.log('\nThe personal journal');
@@ -137,8 +137,8 @@ export default async function journal(browser) {
     check(await focused(page) === 'the-mountains', 'Back to the list puts focus on the row it was opened from');
     await page.goto(`${three.url}#the-mountains`);
     await page.reload();
-    await reached(page, 'The mountains');
-    check(true, 'a link to an entry opens it directly from disk');
+    await page.waitForSelector('html[data-ready="true"]');
+    check(await heading(page) === 'The mountains', 'a link to an entry opens it directly from disk');
     await page.goto(`${three.url}#no-such-entry`);
     await page.reload();
     await page.waitForSelector('html[data-ready="true"]');
