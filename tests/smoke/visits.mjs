@@ -1,12 +1,14 @@
 // The visit counter: the page is served as if from its published address, and GoatCounter's server is
 // stood in for, so nothing leaves this computer. A visitor is counted; the test and a browser that
-// asks not to be tracked are not.
+// asks not to be tracked are not. The owner's ask is in docs/decisions/0007-visit-counts.md.
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { check, scrollTo } from './helpers.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const PUBLISHED = 'https://covalhalla.github.io/personal-site/';
+// Read from the link preview's tag, so the run fails when the page names one address and the counter counts at another.
+const PUBLISHED = readFileSync(path.join(root, 'index.html'), 'utf8').match(/property="og:url" content="([^"]+)"/)[1];
 const COUNTER = 'https://covalhalla.goatcounter.com/count';
 async function openPublished(browser, init) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 860 }, reducedMotion: 'reduce' });
@@ -38,7 +40,11 @@ export default async function visits(browser) {
   const person = 'Object.defineProperty(Navigator.prototype, "webdriver", { get: () => false });';
   {
     const { context, page, errors, sent, other } = await openPublished(browser, person);
-    await page.waitForFunction(() => Visits.sent.length === 0 && document.querySelector('script[data-goatcounter]'));
+    await page.waitForFunction(() => window.Visits);
+    const why = await page.evaluate(() => Visits.why);
+    check(why === '', `a visitor at the link preview's address, ${PUBLISHED}, is counted${why ? ` (not counted: ${why})` : ''}`);
+    // An uncounted visitor sends nothing, so every step below would only time out.
+    if (why) return context.close();
     await page.waitForTimeout(500);
     check(sent.length === 1 && !sent[0].e && sent[0].p === '/personal-site/', `on the published site, the page view is counted once (${sent.map(s => s.p).join(', ')})`);
     await page.click('.hud-sheet');

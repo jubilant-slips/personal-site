@@ -9,7 +9,7 @@ This repository tracks the site from its first version on. Everything the page n
 Double-click `index.html`, or from a terminal:
 
 ```sh
-git clone https://github.com/COValhalla/personal-site.git
+git clone https://github.com/jubilant-slips/personal-site.git
 cd personal-site
 open index.html
 ```
@@ -18,7 +18,7 @@ It runs straight from the file. No server, no build step and no internet connect
 
 ## See it live
 
-The site is public at **https://covalhalla.github.io/personal-site/**.
+The site is public at **https://jubilant-slips.github.io/personal-site/**.
 
 Every merge to `main` publishes it there within a minute or two, through GitHub Pages. The workflow in `.github/workflows/pages.yml` does it: it puts the committed files online as they are, because there is nothing to build. On a pull request the same workflow only packages the site, as a check, and publishes nothing. To publish again without a change, run "Publish to GitHub Pages" from the repository's Actions tab.
 
@@ -50,7 +50,7 @@ The journal's other words are under `journal` in `story/recipes/site.js`. A mist
 
 ## The workshop
 
-[`workshop.html`](workshop.html) draws every scene, animation, item sprite and piece of hero gear on its own, for checking them by eye. It is public at **https://covalhalla.github.io/personal-site/workshop.html**, and the story does not link to it.
+[`workshop.html`](workshop.html) draws every scene, animation, item sprite and piece of hero gear on its own, for checking them by eye. It is public at **https://jubilant-slips.github.io/personal-site/workshop.html**, and the story does not link to it.
 
 ## What to try
 

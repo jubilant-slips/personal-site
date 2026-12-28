@@ -12,7 +12,7 @@
   'use strict';
 
   // Where the site is published, and the counter only its owner can read.
-  const SITE = 'https://covalhalla.github.io';
+  const SITE = 'https://jubilant-slips.github.io';
   const COUNTER = 'https://covalhalla.goatcounter.com/count';
 
   // Why this browser is not counted, or '' when it is.

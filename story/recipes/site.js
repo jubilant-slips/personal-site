@@ -39,7 +39,7 @@ Story.site({
   contact: {
     linkedin: 'https://www.linkedin.com/in/josephvellella/',
     email: 'connect-with-joe.next036@passmail.net',
-    github: 'https://github.com/COValhalla',
+    github: 'https://github.com/jubilant-slips',
   },
   // How the pixel hero looks, drawn from Joe's photos: skin, hair with
   // lighter streaks, blue eyes, and today's top bun and long beard. Each act's
