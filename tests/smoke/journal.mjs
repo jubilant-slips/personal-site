@@ -74,6 +74,8 @@ export default async function journal(browser) {
       .map(c => c.getBoundingClientRect()).filter(r => r.width).map(r => ({ left: r.left, right: r.right, top: r.top, bottom: r.bottom })));
     const crowded = bar.filter((a, i) => a.left < 0 || a.right > width || bar.slice(i + 1).some(b => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom));
     check(await page.isVisible('.hud-journal') && crowded.length === 0, `at ${width} x ${height} the bar shows the journal, and no control covers another or leaves the screen`);
+    const [badge] = await boxes(page, ['.hud-new']);
+    check(badge.right > 0 && badge.right <= width, `at ${width} x ${height} the Sheet button's new-item dot is whole on screen`);
     await page.click('.hud-hello');
     const [menu] = await boxes(page, ['#hello-menu']);
     check(menu.left >= 0 && menu.right <= width, `at ${width} x ${height} the Say hello panel still opens on screen`);

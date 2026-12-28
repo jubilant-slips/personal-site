@@ -80,6 +80,8 @@
   .hud-me { display: none; }
   .hud-acts { gap: 1px; }
   .pip { min-width: 22px; }
+  /* Its usual overhang is wider than this padding, which would cut it off at the screen's edge. */
+  .hud-new { right: -3px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
