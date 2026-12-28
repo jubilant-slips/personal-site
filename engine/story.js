@@ -28,6 +28,7 @@
   const story = {
     config: null,
     acts: [],
+    journalEntries: [],
     problems: [],
     state: Object.freeze({ unlocked: view(unlocked), owned: view(owned), skills: view(skills), seen: view(seen) }),
     listeners: {},
@@ -49,6 +50,9 @@
     },
     site(config) { story.config = config; },
     addAct(recipe) { story.acts.push(recipe); },
+    journal(entries) { story.journalEntries = entries; },
+    // The journal's entries, newest first. Entries with the same date keep the recipe's order.
+    entries() { return [...story.journalEntries].sort((a, b) => String(b.date).localeCompare(String(a.date))); },
     items() { return story.acts.flatMap((act, i) => act.items.map(item => ({ ...item, act: i }))); },
     skills() { return story.acts.flatMap((act, i) => act.skills.map(skill => ({ ...skill, act: i }))); },
     skill(id) { return story.skills().find(s => s.id === id); },
@@ -64,6 +68,28 @@
     leftoverItems(act) {
       const given = new Set((act.beats || []).map(b => b.item).filter(Boolean));
       return act.items.filter(it => !given.has(it.id));
+    },
+    // Apart from validate, which needs the scenes and games that only the story page loads.
+    validateJournal({ sprites }) {
+      const problems = [];
+      const need = (ok, msg) => { if (!ok) problems.push(msg); };
+      const journal = story.config && story.config.journal;
+      if (journal) need(sprites.includes(journal.sprite), `The journal link uses sprite "${journal.sprite}", which story/sprites.js does not have.`);
+      const ids = new Set();
+      story.journalEntries.forEach((entry, i) => {
+        // The id is the entry's address, journal.html#id, so links to it last.
+        const where = `Journal entry ${entry.id ? `"${entry.id}"` : i + 1}`;
+        need(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(entry.id || ''), `${where} needs an id of lowercase letters, digits and hyphens.`);
+        need(!ids.has(entry.id), `${where}: the id is used twice.`);
+        ids.add(entry.id);
+        const day = new Date(`${entry.date}T00:00:00Z`);
+        need(/^\d{4}-\d{2}-\d{2}$/.test(entry.date) && !Number.isNaN(day.getTime()) && day.toISOString().startsWith(entry.date), `${where} needs a date such as 2027-01-31.`);
+        need(entry.title, `${where} has no title.`);
+        need(Array.isArray(entry.text) && entry.text.length > 0 && entry.text.every(Boolean), `${where} needs text: a list of paragraphs.`);
+        need(story.item(entry.item), `${where} shows item "${entry.item}", which no act defines.`);
+      });
+      problems.forEach(p => console.error('[recipe] ' + p));
+      return problems;
     },
     validate(known) {
       const problems = [];

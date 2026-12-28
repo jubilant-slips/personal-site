@@ -103,6 +103,17 @@
     window.scrollTo({ top: pin ? pin.start + 2 : first.section.offsetTop, behavior: 'smooth' });
   }
 
+  // The way into the journal without playing the story, drawn with one of the story's items.
+  function journalLink() {
+    const { journal } = Story.config;
+    if (!journal) return null;
+    const giver = Story.items().find(item => item.sprite === journal.sprite);
+    return el('p', { class: 'intro-journal' },
+      el('a', { href: 'journal.html' },
+        Pixel.item(journal.sprite, giver ? Story.acts[giver.act].color : Pixel.GRAY, 2),
+        el('span', { text: `${journal.title} →` })));
+  }
+
   function intro() {
     const { linkedin } = Story.config.contact;
     const { shortcut } = Story.config;
@@ -128,6 +139,7 @@
         el('p', { class: 'intro-tag', text: Story.config.welcome }),
         press,
         el('p', { class: 'intro-hint', text: 'or scroll ▼' }),
+        journalLink(),
         linkedin && shortcut ? el('p', { class: 'intro-note' },
           el('a', { href: linkedin, text: shortcut, ...linkAttrs(linkedin) })) : null));
   }

@@ -30,6 +30,24 @@ On the published site, the page counts visits with [GoatCounter](https://www.goa
 
 Fork the project to tell your own life in acts. The page's code is in `engine/` and Joe's story is in `story/`: rewrite the recipes, the item sprites and the scenes there, and keep the engine. [`FORKING.md`](FORKING.md) walks through it.
 
+## The journal
+
+[`journal.html`](journal.html) is a personal journal beside the story, linked from the title screen under Press start. It lists entries newest first and reads one at a time, each with its own link such as `journal.html#first-note`. With no entries it shows the title screen's room and says so.
+
+## Journal entries
+
+Add entries to the list in `story/recipes/journal.js`, in any order. **The repository and the site are public:** add only words approved for publishing, with their date, and never commit a draft, even one the page does not show.
+
+| Field | Meaning |
+| --- | --- |
+| `id` | The entry's link, `journal.html#id`: lowercase letters, digits and hyphens. Do not change it once published |
+| `date` | When it was written, as `2027-01-31`. Newest shows first |
+| `title` | The entry's title |
+| `item` | An item id from the story. Its sprite marks the entry, its line is quoted beside the text, and the scene of the moment that gives it is the picture |
+| `text` | A list of paragraphs |
+
+The journal's other words are under `journal` in `story/recipes/site.js`. A mistake in an entry is listed on the journal page and in the browser console.
+
 ## The workshop
 
 [`workshop.html`](workshop.html) draws every scene, animation, item sprite and piece of hero gear on its own, for checking them by eye. It is public at **https://covalhalla.github.io/personal-site/workshop.html**, and the story does not link to it.
@@ -52,12 +70,13 @@ Fork the project to tell your own life in acts. The page's code is in `engine/` 
 | --- | --- |
 | `index.html` | The page. It loads everything below in order. |
 | `workshop.html` | The workshop: every scene, animation, sprite and gear on its own. |
+| `journal.html` | The personal journal. |
 | `ARCHITECTURE.md` | How the pieces fit together, and the limits of the current design. |
 | `FORKING.md` | How to fork the site and tell your own life with it. |
 | `docs/decisions/` | Why the site is built this way: one short record per hard-to-reverse decision. |
 | `STYLE-GUIDE.md` | Sprite sizes, palettes, outline rules and animation timing. |
 | `story/` | Joe's story. A fork rewrites this folder. |
-| `story/recipes/` | The words and facts: `site.js` plus one recipe per act. Edit these to change the words. |
+| `story/recipes/` | The words and facts: `site.js`, one recipe per act, and `journal.js` with the journal's entries. Edit these to change the words. |
 | `story/sprites.js` | The item sprites. |
 | `story/scenes/` | The pixel scenes, one file each with its animations (cues), and `props.js`, the props they share. |
 | `engine/` | The code that draws any story. A fork keeps this folder. |
@@ -72,14 +91,15 @@ Fork the project to tell your own life in acts. The page's code is in `engine/` 
 | `engine/map.js` | The world map on the sheet. |
 | `engine/games/` | The hammer throw, the BMX race, the typing race and their sounds. |
 | `engine/main.js` | The top bar, the intro, the ending with Say hello, and start-up. |
+| `engine/journal.js` | The journal's list and reader. Only the journal loads it. |
 | `engine/workshop.js` | Draws the workshop's pieces. Only the workshop loads it. |
 | `engine/addons/visits.js` | Visit counts with GoatCounter, on the published site only. |
 | `css/` | The page's styles: `base.css` for the colors, type and buttons, then one sheet per part of the page. |
 | `vendor/gsap/` | GSAP 3.15.0 and ScrollTrigger, kept here so the page works offline. |
 | `vendor/goatcounter/` | GoatCounter's counting script, loaded only by `engine/addons/visits.js`. |
-| `tests/unit/` | Unit tests for the recipe rules, the story's state, the scene registry, each file's Needs line and the visit counter's rule. |
+| `tests/unit/` | Unit tests for the recipe and journal rules, the story's state, the scene registry, each file's Needs line and the visit counter's rule. |
 | `tests/smoke.mjs` | An end-to-end check in Chrome. It runs each surface in `tests/smoke/`. |
-| `tests/smoke/` | The end-to-end checks, one file per surface: the page around the acts, the title screen's sip, the acts, the sheet, the games, the layout at each window size, and the visit counter. |
+| `tests/smoke/` | The end-to-end checks, one file per surface: the page around the acts, the title screen's sip, the acts, the sheet, the games, the layout at each window size, the visit counter and the journal. |
 
 ## Recipes
 
@@ -118,7 +138,7 @@ The smoke test opens the page in Google Chrome and does what a reader does: it s
 
 `npm test` runs two checks. First the unit tests in `tests/unit/`, which check every recipe rule in `engine/story.js` and that the shipped recipes pass them, the calls that change the story's state, that every script's and scene's Needs line is true, and who the visit counter counts. Then the smoke test above. `npm run test:unit` runs only the unit tests, in a second or so.
 
-The smoke test keeps each surface in its own file in `tests/smoke/`: `page.mjs` (the title screen, the words, the ending and the top bar), `title.mjs` (the hand holding the cup through a sip), `acts.mjs`, `sheet.mjs`, `games.mjs`, `layout.mjs` (every window and phone size) and `visits.mjs` (the visit counter). To run only some of them, name them: `node tests/smoke.mjs sheet games`.
+The smoke test keeps each surface in its own file in `tests/smoke/`: `page.mjs` (the title screen, the words, the ending and the top bar), `title.mjs` (the hand holding the cup through a sip), `acts.mjs`, `sheet.mjs`, `games.mjs`, `layout.mjs` (every window and phone size), `visits.mjs` (the visit counter) and `journal.mjs` (the journal, with test-only entries in a temporary copy of the site). To run only some of them, name them: `node tests/smoke.mjs sheet games`.
 
 ```sh
 npm install

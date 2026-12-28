@@ -19,7 +19,11 @@
 .intro-start { margin: 24px auto 0; padding: 14px 22px; font-size: 15px; background: var(--ink); }
 .intro-start-arrow { animation: blink 1.2s steps(2, jump-none) infinite; }
 .intro-hint { margin: 12px 0 0; color: var(--ink-3); font: 600 12px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
+.intro-journal { margin: 14px 0 0; }
+.intro-journal a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 600 15px/1.2 var(--mono); text-underline-offset: 4px; }
+.intro-journal a:focus-visible { outline: 3px solid #8a63d2; outline-offset: 3px; }
 .intro-note { margin: 18px 0 0; font-size: 14px; color: var(--ink-3); }
+.intro-journal + .intro-note { margin-top: 6px; }
 
 @media (prefers-reduced-motion: reduce) {
   .intro-start-arrow { animation: none; }
