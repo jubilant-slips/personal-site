@@ -20,18 +20,20 @@ Fork the repository on GitHub, clone your fork, and open `index.html` in a brows
 
 ## 2. Rewrite `site.js`
 
-`story/recipes/site.js` holds your name, your role, the greeting and welcome on the title screen, the link under Press start for a reader short on time, the ending and the last act's Next tag, the Say hello line and your contact links, the stats your items add to, and your hero's `look`: skin, hair and eye colors, hair style and beard. The comments in the file explain each field.
+`story/recipes/site.js` holds your name, your role, the greeting and welcome on the title screen, the personal journal's words and link, the link under Press start for a reader short on time, the ending and the last act's Next tag, the Say hello line and your contact links, the stats your items add to, and your hero's `look`: skin, hair and eye colors, hair style and beard. The comments in the file explain each field.
 
 ## 3. Rewrite the acts
 
 Each act is one file in `story/recipes/`. Copy one of Joe's, then change its title, years, color ramp, moments, items and skills. The README's "Recipes" table lists every field. An act can have any number of moments; each one can give an item and play an animation in its scene.
 
-To add or remove an act, add or remove its file and its script tag in both `index.html` and `workshop.html`, in the order the acts are told. The first act can be a tutorial, with `tutorial: true` and a `label` such as Tutorial.
+To add or remove an act, add or remove its file and its script tag in `index.html`, `workshop.html` and `journal.html`, in the order the acts are told. The first act can be a tutorial, with `tutorial: true` and a `label` such as Tutorial.
+
+The journal's entries are in `story/recipes/journal.js`: replace Joe's with yours, and see "Journal entries" in the README. For no journal, take `journal` out of `site.js` and delete `journal.html`, `story/recipes/journal.js`, `engine/journal.js` and `css/journal.css`, and the `journal.html` entry in `PAGES` in `tests/unit/needs.test.mjs` with the journal tests.
 
 ## 4. Draw your art
 
 - **Items.** Draw each item's sprite in `story/sprites.js` under the name its recipe gives as `sprite`. Use 1, 2 and 3 for the act's colors, so an item takes the color of the act that gives it. The rules are in [`STYLE-GUIDE.md`](STYLE-GUIDE.md).
-- **Places.** Each scene is a file in `story/scenes/` that calls `Scenes.add(name, scene)` once. Start from one of Joe's: `draw` paints the still background, `frame` draws the moving parts, and each cue is a short animation a moment can play. Add its script tag to both pages, after `story/scenes/props.js` and before `engine/scenes/character-sheet.js`. A recipe names the scene by the name it registers.
+- **Places.** Each scene is a file in `story/scenes/` that calls `Scenes.add(name, scene)` once. Start from one of Joe's: `draw` paints the still background, `frame` draws the moving parts, and each cue is a short animation a moment can play. Add its script tag to all three pages, after `story/scenes/props.js` and before `engine/scenes/character-sheet.js`. A recipe names the scene by the name it registers.
 - **The level-up.** An act can level up on the shared character screen by naming `sheet` as its last stage. It draws any act's class, items and skills, so it needs no art from you.
 - **Your hero.** Set the colors, hair and beard in `look`, then pick each act's `gear`, `hair` and `beard` in its recipe from the kit in `engine/pixel.js`. New gear is the one piece of art that goes in the engine.
 
@@ -52,7 +54,8 @@ Link previews and search engines read `index.html` before any script runs, so a 
 
 - the `<title>`, the description and the `og:` tags, with your own address in `og:url` and `og:image`;
 - `share.png`, the 1200 × 627 picture a link preview shows;
-- the letter in the icon, and the name in the footer.
+- the letter in the icon, and the name in the footer;
+- `journal.html`'s own title, description and icon.
 
 ## 7. The games and the visit counter
 
@@ -65,4 +68,4 @@ Link previews and search engines read `index.html` before any script runs, so a 
 
 ## Taking later changes from Joe's engine
 
-Add Joe's repository as a second remote and merge its `main` from time to time. When your changes stay in `story/`, the engine's changes come in without touching them; the script tags in the two pages are the one place you may have to choose between both versions.
+Add Joe's repository as a second remote and merge its `main` from time to time. When your changes stay in `story/`, the engine's changes come in without touching them; the script tags in the pages are the one place you may have to choose between both versions.

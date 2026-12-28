@@ -212,3 +212,52 @@ test('the shipped recipes pass every rule against the real scenes, art and games
   assert.ok(Story.acts.length > 0);
   assert.deepEqual(problems, []);
 });
+
+// The journal's intent: newest first, a lasting link per entry, and text and a real date for every entry.
+const entry = (overrides = {}) => ({ id: 'first-note', date: '2027-01-31', title: 'First note', item: 'floppy', text: ['First.'], ...overrides });
+
+function journal(entries) {
+  const { Story } = page(['engine/story.js']);
+  Story.site({ ...site, journal: { sprite: 'floppy' } });
+  Story.addAct(act());
+  Story.journal(entries);
+  return Story;
+}
+const journalProblems = (entries, sprites = known.sprites) => Array.from(journal(entries).validateJournal({ sprites }));
+
+test('journal entries read newest first, and a shared date keeps the recipe order', () => {
+  const Story = journal([
+    entry({ id: 'older', date: '2026-12-31' }),
+    entry({ id: 'newest', date: '2027-02-01' }),
+    entry({ id: 'same-day-a' }),
+    entry({ id: 'same-day-b' }),
+  ]);
+  assert.deepEqual(Array.from(Story.entries(), e => e.id), ['newest', 'same-day-a', 'same-day-b', 'older']);
+});
+
+test('a complete journal entry has no problems', () => {
+  assert.deepEqual(journalProblems([entry()]), []);
+});
+
+test('the journal link must use a sprite the story draws', () => {
+  assert.deepEqual(journalProblems([], ['box']), ['The journal link uses sprite "floppy", which story/sprites.js does not have.']);
+});
+
+test('a journal entry needs an id that works as an address, used once', () => {
+  assert.deepEqual(journalProblems([entry({ id: 'First note' })]), ['Journal entry "First note" needs an id of lowercase letters, digits and hyphens.']);
+  assert.deepEqual(journalProblems([entry(), entry()]), ['Journal entry "first-note": the id is used twice.']);
+});
+
+test('a journal entry needs a real date, a title, text and an item from the story', () => {
+  assert.deepEqual(journalProblems([entry({ date: '2027-02-30' })]), ['Journal entry "first-note" needs a date such as 2027-01-31.']);
+  assert.deepEqual(journalProblems([entry({ date: 'Spring 2027' })]), ['Journal entry "first-note" needs a date such as 2027-01-31.']);
+  assert.deepEqual(journalProblems([entry({ title: '' })]), ['Journal entry "first-note" has no title.']);
+  assert.deepEqual(journalProblems([entry({ text: [] })]), ['Journal entry "first-note" needs text: a list of paragraphs.']);
+  assert.deepEqual(journalProblems([entry({ item: 'bike' })]), ['Journal entry "first-note" shows item "bike", which no act defines.']);
+});
+
+test('the shipped journal passes every rule', () => {
+  const recipes = [...read('journal.html').matchAll(/<script src="(story\/[^"]+)"><\/script>/g)].map(m => m[1]).filter(file => !sceneFiles.includes(file));
+  const { Story, Pixel } = page(['engine/pixel.js', 'engine/story.js', ...recipes]);
+  assert.deepEqual(Array.from(Story.validateJournal({ sprites: Object.keys(Pixel.ITEMS) })), []);
+});

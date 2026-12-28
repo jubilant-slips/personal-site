@@ -2,7 +2,7 @@
 // globals that must load before it, and a "Needs after start-up:" line for the ones
 // it reads only once the page is running. Each scene file in engine/scenes/ and story/scenes/ also takes
 // the drawing kit helpers and props it draws with by name from Draw and Props.
-// These tests read both pages' script order and every script, and check that
+// These tests read every page's script order and every script, and check that
 // each line and each of those names is true. Run with `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = file => readFileSync(path.join(root, file), 'utf8');
 
-const PAGES = ['index.html', 'workshop.html'];
+const PAGES = ['index.html', 'workshop.html', 'journal.html'];
 // The vendored scripts are minified; these are the globals they attach.
 const VENDOR = { 'vendor/gsap/gsap.min.js': ['gsap'], 'vendor/gsap/ScrollTrigger.min.js': ['ScrollTrigger'] };
 // The games wait for game work to resume, so their files keep no Needs lines yet.
@@ -111,10 +111,10 @@ const KIT = Object.keys(/\bwindow\.Draw = \{([^}]*)\}/.exec(read('engine/draw.js
 const PROPS = /\bwindow\.Props = \{([^}]*)\}/.exec(read('story/scenes/props.js'))[1].split(',').map(k => k.trim());
 const SHARED = [...KIT, ...PROPS, 'W', 'H', 'GROUND'];
 
-test('both pages load every scene file, the registry first, in the same order', () => {
+test('every page loads every scene file, the registry first, in the same order', () => {
   const onDisk = SCENE_DIRS.flatMap(dir => readdirSync(path.join(root, dir)).filter(f => f.endsWith('.js')).map(f => `${dir}/${f}`));
   const loaded = sceneFiles('index.html');
-  assert.deepEqual(sceneFiles('workshop.html'), loaded);
+  PAGES.forEach(page => assert.deepEqual(sceneFiles(page), loaded, page));
   assert.deepEqual([...loaded].sort(), onDisk.sort());
   assert.deepEqual(loaded.slice(0, 2), ['engine/scenes/index.js', 'story/scenes/props.js']);
 });

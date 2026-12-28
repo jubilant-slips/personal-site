@@ -16,6 +16,17 @@ Story.site({
   // The link under Press start to the LinkedIn address in contact, for a reader short on time.
   // Leave it out, or leave the LinkedIn address blank, to show no link.
   shortcut: 'Short on time? See my work history on LinkedIn.',
+  // The personal journal on journal.html. The title screen links to it under Press start, with this item sprite.
+  // Its entries are in story/recipes/journal.js. Leave journal out, and delete journal.html, to have no journal.
+  journal: {
+    title: 'Personal journal',
+    sprite: 'duck',
+    back: 'My story',
+    empty: 'No entries yet.',
+    all: 'All entries',
+    newer: 'Newer',
+    older: 'Older',
+  },
   // The end of the page: a kicker, a heading and the line about what comes next, then Say hello.
   // next finishes the last act's Next tag, "Next: what I build next", which leads here; without it the tag uses the heading.
   ending: {
