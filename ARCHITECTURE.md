@@ -61,7 +61,7 @@ At start-up `Story.validate` in `engine/story.js` checks that the recipes point 
 
 ## The journal
 
-`journal.html` is a third page: the personal journal ([ADR 0010](docs/decisions/0010-journal-in-the-repository.md)), linked from the title screen under Press start. It loads the recipes, the art and the scenes, but no acts, sheet, games or add-ons, so it unlocks nothing and counts no visits. `engine/journal.js` keeps its state in the address: `journal.html` lists the entries newest first and `journal.html#id` reads one, so each entry has a link that lasts and the browser's Back button works by itself. An entry names an item, and takes its picture from the story: the scene of the moment that gives the item, as it looks once that moment has played. `Story.validateJournal` checks the entries, and the page lists any mistake above them.
+`journal.html` is a third page: the personal journal ([ADR 0010](docs/decisions/0010-journal-in-the-repository.md)), linked from the title screen under Press start and from the top bar. It loads the recipes, the art and the scenes, but no acts, sheet, games or add-ons, so it unlocks nothing and counts no visits. `engine/journal.js` keeps its state in the address: `journal.html` lists the entries newest first and `journal.html#id` reads one, so each entry has a link that lasts and the browser's Back button works by itself. An entry names an item, and takes its picture from the story: the scene of the moment that gives the item, as it looks once that moment has played. `Story.validateJournal` checks the entries, and the page lists any mistake above them.
 
 ## State and events
 

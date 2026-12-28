@@ -32,7 +32,7 @@ Fork the project to tell your own life in acts. The page's code is in `engine/` 
 
 ## The journal
 
-[`journal.html`](journal.html) is a personal journal beside the story, linked from the title screen under Press start. It lists entries newest first and reads one at a time, each with its own link such as `journal.html#first-note`. With no entries it shows the title screen's room and says so.
+[`journal.html`](journal.html) is a personal journal beside the story, linked from the title screen under Press start and from the bar that stays on screen through the story (at the top, or along the bottom on phones). On narrower windows the bar's link is the journal's item sprite alone, and on phones the bar leaves out the level, and on the narrowest the hero, to make room. Coming back to the story starts at the title screen with My story, and can with the browser's Back button too; the site does not keep your place while motion is on. It lists entries newest first and reads one at a time, each with its own link such as `journal.html#first-note`. With no entries it shows the title screen's room and says so.
 
 ## Journal entries
 
