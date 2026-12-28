@@ -40,7 +40,11 @@ export default async function visits(browser) {
   const person = 'Object.defineProperty(Navigator.prototype, "webdriver", { get: () => false });';
   {
     const { context, page, errors, sent, other } = await openPublished(browser, person);
-    await page.waitForFunction(() => Visits.sent.length === 0 && document.querySelector('script[data-goatcounter]'));
+    await page.waitForFunction(() => window.Visits);
+    const why = await page.evaluate(() => Visits.why);
+    check(why === '', `a visitor at the link preview's address, ${PUBLISHED}, is counted${why ? ` (not counted: ${why})` : ''}`);
+    // An uncounted visitor sends nothing, so every step below would only time out.
+    if (why) return context.close();
     await page.waitForTimeout(500);
     check(sent.length === 1 && !sent[0].e && sent[0].p === '/personal-site/', `on the published site, the page view is counted once (${sent.map(s => s.p).join(', ')})`);
     await page.click('.hud-sheet');
