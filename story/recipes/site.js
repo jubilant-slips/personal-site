@@ -16,10 +16,12 @@ Story.site({
   // The link under Press start to the LinkedIn address in contact, for a reader short on time.
   // Leave it out, or leave the LinkedIn address blank, to show no link.
   shortcut: 'Short on time? See my work history on LinkedIn.',
-  // The personal journal on journal.html. The title screen links to it under Press start, with this item sprite.
+  // The personal journal on journal.html. The title screen links to it under Press start and the bar links to it
+  // from anywhere, both with this item sprite. short is the bar's word on wide windows.
   // Its entries are in story/recipes/journal.js. Leave journal out, and delete journal.html, to have no journal.
   journal: {
     title: 'Personal journal',
+    short: 'Journal',
     sprite: 'duck',
     back: 'My story',
     empty: 'No entries yet.',

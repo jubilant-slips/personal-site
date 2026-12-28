@@ -1,4 +1,4 @@
-// The personal journal: the link on the title screen, journal.html with no entries, one and several,
+// The personal journal: the links on the title screen and in the bar, journal.html with no entries, one and several,
 // and moving between entries by click, keyboard, touch, address and the browser's Back button.
 // The entries are test-only, in a copy of the site: their words are the story's own moments,
 // so no journal writing is kept in the repository, and new entries never change these checks.
@@ -6,7 +6,7 @@ import { cpSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { check, open, SITE } from './helpers.mjs';
+import { check, open, scrollTo, SITE } from './helpers.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -61,6 +61,33 @@ export default async function journal(browser) {
     await page.goBack();
     await page.waitForSelector('.journal-view');
     check(errors.length === 0, `at ${width} x ${height}, no console errors or warnings${errors.length ? ` (${errors.join(' | ')})` : ''}`);
+    await context.close();
+  }
+
+  // The bar's link, asked for so the journal is reachable from anywhere in the story, on the narrowest
+  // phone, a common one and a desktop, and at the widths around each change of the bar's layout.
+  for (const [width, height] of [[320, 568], [360, 740], [390, 844], [412, 915], [760, 800], [960, 800], [1100, 800], [1440, 900]]) {
+    const phone = width < 760;
+    const { context, page, errors } = await open(browser, { viewport: { width, height }, hasTouch: phone, isMobile: phone, reducedMotion: 'reduce' });
+    await scrollTo(page, await page.evaluate(() => document.querySelector('#act-denver').getBoundingClientRect().top + window.scrollY));
+    const bar = await page.$$eval('.hud-me, .pip, .hud-journal, .hud-hello, .hud-sheet', controls => controls
+      .map(c => c.getBoundingClientRect()).filter(r => r.width).map(r => ({ left: r.left, right: r.right, top: r.top, bottom: r.bottom })));
+    const crowded = bar.filter((a, i) => a.left < 0 || a.right > width || bar.slice(i + 1).some(b => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom));
+    check(await page.isVisible('.hud-journal') && crowded.length === 0, `at ${width} x ${height} the bar shows the journal, and no control covers another or leaves the screen`);
+    const [badge] = await boxes(page, ['.hud-new']);
+    check(badge.right > 0 && badge.right <= width, `at ${width} x ${height} the Sheet button's new-item dot is whole on screen`);
+    await page.click('.hud-hello');
+    const [menu] = await boxes(page, ['#hello-menu']);
+    check(menu.left >= 0 && menu.right <= width, `at ${width} x ${height} the Say hello panel still opens on screen`);
+    await page.keyboard.press('Escape');
+    if (phone) await page.tap('.hud-journal');
+    else {
+      await page.focus('.hud-journal');
+      await page.keyboard.press('Enter');
+    }
+    await page.waitForSelector('.journal-view');
+    check(page.url() === new URL('journal.html', SITE).href && context.pages().length === 1 && errors.length === 0,
+      `at ${width} x ${height} ${phone ? 'a tap' : 'the keyboard'} on it opens the journal from the middle of the story`);
     await context.close();
   }
 

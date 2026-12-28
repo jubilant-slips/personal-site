@@ -18,7 +18,7 @@
         el('span', {}, el('span', { class: 'hud-name', text: Story.config.name }),
           el('span', { class: 'hud-level' }, el('span', { class: 'hud-lv', text: 'Level 0' }), el('span', { class: 'hud-class' })))),
       el('nav', { class: 'hud-acts', 'aria-label': 'Chapters' }, pips),
-      helloMenu(),
+      el('div', { class: 'hud-links' }, journalBarLink(), helloMenu()),
       el('button', { class: 'btn hud-sheet', onclick: () => Sheet.open({ tab: 'items' }) },
         el('span', { class: 'hud-label', text: 'Sheet' }),
         el('span', { class: 'hud-count', text: `0/${Story.items().length}` }),
@@ -103,15 +103,27 @@
     window.scrollTo({ top: pin ? pin.start + 2 : first.section.offsetTop, behavior: 'smooth' });
   }
 
-  // The way into the journal without playing the story, drawn with one of the story's items.
+  // The journal's item sprite, in the colors of the act that gives that item.
+  function journalSprite(scale) {
+    const { sprite } = Story.config.journal;
+    const giver = Story.items().find(item => item.sprite === sprite);
+    return Pixel.item(sprite, giver ? Story.acts[giver.act].color : Pixel.GRAY, scale);
+  }
+
+  // The way into the journal without playing the story.
   function journalLink() {
     const { journal } = Story.config;
     if (!journal) return null;
-    const giver = Story.items().find(item => item.sprite === journal.sprite);
     return el('p', { class: 'intro-journal' },
-      el('a', { href: 'journal.html' },
-        Pixel.item(journal.sprite, giver ? Story.acts[giver.act].color : Pixel.GRAY, 2),
-        el('span', { text: `${journal.title} →` })));
+      el('a', { href: 'journal.html' }, journalSprite(2), el('span', { text: `${journal.title} →` })));
+  }
+
+  // The same way in from anywhere in the story. Narrow windows show only the sprite.
+  function journalBarLink() {
+    const { journal } = Story.config;
+    if (!journal) return null;
+    return el('a', { class: 'btn hud-journal', href: 'journal.html', 'aria-label': journal.title },
+      journalSprite(1), el('span', { class: 'hud-label', text: journal.short }));
   }
 
   function intro() {
