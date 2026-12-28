@@ -1,4 +1,4 @@
-/* The top bar: the hero, a pip per act, the sheet button and Say hello. On phones it moves to the bottom. */
+/* The top bar: the hero, a pip per act, the journal, Say hello and the sheet button. On phones it moves to the bottom. */
 
 .hud {
   position: fixed; z-index: 20; left: 0; right: 0; top: 0;
@@ -32,6 +32,8 @@
 .pip.is-on { color: #fff; background: var(--c2); border: 2px solid var(--ink); }
 .pip.is-here { box-shadow: 0 3px 0 var(--ink); }
 .hud-sheet { position: relative; }
+.hud-links { display: flex; align-items: center; gap: 8px; }
+.hud-journal { min-height: 33px; padding-top: 8px; padding-bottom: 8px; }
 .hud-hello-wrap { position: relative; }
 .hello-menu {
   position: absolute; right: 0; top: calc(100% + 10px); z-index: 30;
@@ -52,6 +54,10 @@
 .hud-strip { position: absolute; left: 0; right: 0; bottom: -6px; height: 4px; display: flex; }
 .hud-strip i { flex: 1; background: transparent; transition: background 0.6s; }
 
+/* Room for every control: the journal shows its sprite alone, then the hero's class makes way. */
+@media (max-width: 1099px) { .hud-journal .hud-label { display: none; } }
+@media (max-width: 959px) { .hud { gap: 8px; } .hud-class { display: none; } }
+
 @media (max-width: 759px) {
   .hud { top: auto; bottom: 0; border-bottom: 0; border-top: 2px solid var(--ink); padding: 0 10px; height: 60px; gap: 4px; }
   .hud-strip { bottom: auto; top: -6px; }
@@ -61,6 +67,19 @@
   .hud-sheet .hud-label, .hud-hello .hud-label { display: none; }
   .hud-at { display: inline; }
   .hud .btn { padding: 9px 8px; }
+  .hud-links { gap: 4px; }
+  /* The panel hangs from the bar's right edge: from the button, which sits further left, it would leave the screen. */
+  .hud-hello-wrap { position: static; }
+  .hello-menu { right: 8px; }
+  .hud .hud-journal { min-width: 28px; justify-content: center; padding: 8px 4px; }
+}
+/* The level is also on the sheet, which the hero and the Sheet button both open. */
+@media (max-width: 479px) { .hud-level { display: none; } }
+@media (max-width: 389px) {
+  .hud { padding: 0 4px; gap: 3px; }
+  .hud-me { display: none; }
+  .hud-acts { gap: 1px; }
+  .pip { min-width: 22px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
